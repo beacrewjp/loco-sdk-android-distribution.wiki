@@ -285,6 +285,129 @@ Locoを使用したアプリケーションを作成し、リリースビルド�
 
 こちらの設定でProguardで暗号化から除外するClassなどを指定しています。
 
+## LocoV1からLocoV2への移行
+
+すでにLocoV1を使用していて、LocoV2へSDKを以降する場合は以下の様にします。
+1. プロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックを編集してください。
+ 
+V1のbuild.gradle
+```java
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.12.2'){
+        exclude module: 'support-v4'
+    }
+    compile ('com.squareup.okhttp3:okhttp:3.9.0'){ 
+        exclude module: 'support-v4'
+    }
+    compile ('org.jdeferred:jdeferred-android-aar:1.2.6'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){ 
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ 
+        exclude module: 'support-v4'
+    }
+    compile 'com.android.support:support-v4:24.0.0'
+}
+```
+V2のbuild.gradle
+```java
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.12.2'){
+        exclude module: 'support-v4'
+    }
+    compile ('com.squareup.okhttp3:okhttp:3.9.0'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
+        exclude module: 'support-v4'
+    }
+    compile 'com.android.support:support-v4:24.0.0'
+}
+```
+1. jdeferredの使用を廃止しましたので対象の行を削除してください。
+
+2. bouncycastleのバージョンを変更しましたので対象の行を修正してください。
+```java
+V1
+compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ 
+        exclude module: 'support-v4'
+    }
+```
+```java
+V2
+compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
+        exclude module: 'support-v4'
+    }
+```
+2. V２でのBCLManagerの生成   
+V1ではBCLManagerをServiceとして起動していましたが、V2では通常のインスタンスとして生成してください。
+```java
+V1
+public class MainActivity extends Activity implements BCLManagerEventListener { 
+　　　　　　　　private BCLManager mBCLManager;
+/** 中略 **/
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Intent intent = new Intent(this,BCLManager.class); startService(intent);
+        Context appContext = this.getApplicationContext();
+        mBCLManager.setActivityIntent(appContext);
+        mBCLManager.setListener(this); 
+    }
+```   
+
+```java
+V2
+public class MainActivity extends Activity implements BCLManagerEventListener {
+    private BCLManager mBCLManager;
+    /** 中略 **/
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        mBCLManager = new BCLManager(getApplicationContext());
+        mBCLManager.setListener(this);
+    }
+}
+```  
+1. V1ではIntentでBCLManagerをServiceとして起動していましたが、V2ではServiceではなくなるので対象の行を削除してください。   
+2. V2ではBCLManagerを通常のインスタンスとして生成しますので、BCLManager型の変数にNewしてインスタンスを生成してください。
+BCLManagerのコンストラクタの引数はApplicationContextになります。
+3. V1で使用していたsetActivityIntentメソッドは廃止になりましたので対象の行を削除してください。
+
+３. LocoSDKの終了
+V1ではLoco終了時にBCLManagerのServiceを終了していましたが、V2からはServiceではなくなったので対象の行を削除してください。
+```java
+V1
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+    mBCLManager.terminateService();
+    Intent intent = new Intent(this,BCLManager.class); stopService(intent);
+}
+```
+```java
+V2
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+     
+    mBCLManager.terminateService();
+}
+```
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
 アプリがフォアグラウンド時に動作可能なBeacon Rangingで検知されたビーコンの情報は、listenerへのcallbackを通して取得できます。
