@@ -290,7 +290,7 @@ Locoを使用したアプリケーションを作成し、リリースビルド�
 すでにLocoV1を使用していて、LocoV2へSDKを以降する場合は以下の様にします。
 1. プロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックを編集してください。
  
-V1のbuild.gradle
+LocoV1のbuild.gradle
 ```java
 dependencies {
     compile project(':loco')
@@ -315,7 +315,7 @@ dependencies {
     compile 'com.android.support:support-v4:24.0.0'
 }
 ```
-V2のbuild.gradle
+LocoV2のbuild.gradle
 ```java
 dependencies {
     compile project(':loco')
@@ -341,21 +341,21 @@ dependencies {
 
 2. bouncycastleのバージョンを変更しましたので対象の行を修正してください。
 ```java
-V1
+LocoV1
 compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ 
         exclude module: 'support-v4'
     }
 ```
 ```java
-V2
+LocoV2
 compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
         exclude module: 'support-v4'
     }
 ```
-2. V２でのBCLManagerの生成   
-V1ではBCLManagerをServiceとして起動していましたが、V2では通常のインスタンスとして生成してください。
+2. LocoV2でのBCLManagerの生成   
+LocoV1ではBCLManagerをServiceとして起動していましたが、LocoV2では通常のインスタンスとして生成してください。
 ```java
-V1
+LocoV1
 public class MainActivity extends Activity implements BCLManagerEventListener { 
 　　　　　　　　private BCLManager mBCLManager;
 /** 中略 **/
@@ -370,7 +370,7 @@ public class MainActivity extends Activity implements BCLManagerEventListener {
 ```   
 
 ```java
-V2
+LocoV2
 public class MainActivity extends Activity implements BCLManagerEventListener {
     private BCLManager mBCLManager;
     /** 中略 **/
@@ -383,15 +383,15 @@ public class MainActivity extends Activity implements BCLManagerEventListener {
     }
 }
 ```  
-1. V1ではIntentでBCLManagerをServiceとして起動していましたが、V2ではServiceではなくなるので対象の行を削除してください。   
-2. V2ではBCLManagerを通常のインスタンスとして生成しますので、BCLManager型の変数にNewしてインスタンスを生成してください。
+1. LocoV1ではIntentでBCLManagerをServiceとして起動していましたが、LocoV2ではServiceではなくなるので対象の行を削除してください。   
+2. LocoV2ではBCLManagerを通常のインスタンスとして生成しますので、BCLManager型の変数にNewしてインスタンスを生成してください。
 BCLManagerのコンストラクタの引数はApplicationContextになります。
-3. V1で使用していたsetActivityIntentメソッドは廃止になりましたので対象の行を削除してください。
+3. LocoV1で使用していたsetActivityIntentメソッドは廃止になりましたので対象の行を削除してください。
 
 ３. LocoSDKの終了
-V1ではLoco終了時にBCLManagerのServiceを終了していましたが、V2からはServiceではなくなったので対象の行を削除してください。
+LocoV1ではLoco終了時にBCLManagerのServiceを終了していましたが、LocoV2からはServiceではなくなったので対象の行を削除してください。
 ```java
-V1
+LocoV1
 @Override
 protected void onDestroy() {
     super.onDestroy();
@@ -400,7 +400,7 @@ protected void onDestroy() {
 }
 ```
 ```java
-V2
+LocoV2
 @Override
 protected void onDestroy() {
     super.onDestroy();
