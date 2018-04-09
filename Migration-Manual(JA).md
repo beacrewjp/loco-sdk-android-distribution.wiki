@@ -118,8 +118,8 @@ LocoSDK Ver1ではLoco終了時にBCLManagerのServiceを終了していまし�
 @Override
 protected void onDestroy() {
     super.onDestroy();
-    mBCLManager.terminateService(); // 削除対象行
-    Intent intent = new Intent(this,BCLManager.class); stopService(intent);
+    mBCLManager.terminateService(); 
+    Intent intent = new Intent(this,BCLManager.class); stopService(intent);// 削除対象行
 }
 ```
 
