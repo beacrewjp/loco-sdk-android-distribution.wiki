@@ -58,14 +58,14 @@ dependencies {
 // LocoSDK Ver1
 compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ // 編集対象行
         exclude module: 'support-v4'
-    }
+}
 ```
 
 ```java
 // LocoSDK Ver2
 compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
         exclude module: 'support-v4'
-    }
+}
 ```
 
 ### LocoSDK Ver2でのBCLManagerの生成   
