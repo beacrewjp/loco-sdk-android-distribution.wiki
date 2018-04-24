@@ -72,8 +72,9 @@
     > 1. EventのValueは255byte以下になっていますか？  
     > 2. 英数字＋記号以外をValueに指定していませんか？
 
-1. バージョン１系から2系へ変更する際の対応方法を教えてください  
-    > 移行マニュアルを用意しておりますので、[Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-Manual(JA))をご確認ください
+1. バージョン１系から2系への移行方法を教えてください  
+    > 移行マニュアルを用意しておりますので、[Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-Manual(JA))をご確認ください。  
+    > また、バージョン１とSecretKeyが異なりますので、移行時はテクニカルサポートへご連絡下さい。
 
 ## テクニカルサポートについて
 
