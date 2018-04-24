@@ -74,7 +74,7 @@
 
 1. バージョン１系から2系への移行方法を教えてください  
     > 移行マニュアルを用意しておりますので、[Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-Manual(JA))をご確認ください。  
-    > また、バージョン１とSecretKeyが異なりますので、移行時はテクニカルサポートへご連絡下さい。
+    > また、バージョン１系とSecretKeyのフォーマットが異なりますので、移行時はテクニカルサポートへご連絡下さい。
 
 ## テクニカルサポートについて
 
