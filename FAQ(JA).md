@@ -9,7 +9,7 @@
 　iOS,Android向けに提供しているビーコンソフトウェア開発キット  
     
 **initAPI**  
-　DashBoardで設定した情報をLocoSDKに取り込むAPI  
+　管理画面で設定した情報をLocoSDKに取り込むAPI  
   
 **JointAPI**  
 　Locoに蓄積されたログを取得するためのAPI  
