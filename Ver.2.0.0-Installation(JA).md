@@ -361,4 +361,4 @@ cancelButton.setOnClickListener(new View.OnClickListener() {
 
 記録されたEventLogはSDK内で蓄積し定期的にサーバに送信されるので、別途送信処理を実装する必要はありません。またサーバに蓄積されたEventLogはAPIから取得可能です。
 	
-その他SDKで利用可能なメソッドは添付のJavaDocを参照して下さい。
+その他SDKで利用可能なメソッドは[JavaDoc](https://beacrewjp.github.io/loco-sdk-android-distribution/v2_0_0/javadoc/)を参照して下さい。
