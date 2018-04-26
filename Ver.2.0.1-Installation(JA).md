@@ -100,6 +100,7 @@ repositories{
 ```
 
 上記にてLocoSDKを使用する事が可能となります。
+
 ※com.android.support:support-v4のバージョンについてはアプリケーション側の設定に合わせてください
 
 ## アプリにLocoを追加する
