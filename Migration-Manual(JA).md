@@ -138,7 +138,7 @@ protected void onDestroy() {
 }
 ```
 
-## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
+## LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
 2. android-beacon-libraryの利用バージョンを変更しましたので、dependenciesブロックの対象の行を編集します。
