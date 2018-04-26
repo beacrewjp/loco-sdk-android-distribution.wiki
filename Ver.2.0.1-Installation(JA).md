@@ -55,6 +55,7 @@ dependencies {
 ```
 
 上記にてLocoSDKを使用する事が可能となります。  
+※com.android.support:support-v4のバージョンについてはアプリケーション側の設定に合わせてください
 
 ### 「AARのインポート」で上手く動かない場合は以下の方法でAARを使用してください
 
@@ -99,6 +100,7 @@ repositories{
 ```
 
 上記にてLocoSDKを使用する事が可能となります。
+※com.android.support:support-v4のバージョンについてはアプリケーション側の設定に合わせてください
 
 ## アプリにLocoを追加する
 
