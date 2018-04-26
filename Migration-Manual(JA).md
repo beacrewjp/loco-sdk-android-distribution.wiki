@@ -1,4 +1,9 @@
-## LocoSDK Ver1からLocoSDK Ver2への移行方法
+## 目次
+
+- [LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法](#locosdk-ver1.xからlocosdk-ver2への移行方法)
+- [LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法](#locosdk-ver2.0.0からlocosdk-ver2.0.1への移行方法)
+
+## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
 2. jdeferredの使用を廃止しましたので、dependenciesブロックの対象の行を削除します。
@@ -131,4 +136,27 @@ protected void onDestroy() {
      
     mBCLManager.terminateService();
 }
+```
+
+## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
+
+1. 該当プロジェクトのbuild.gradleを開きます。
+2. android-beacon-libraryの利用バージョンを変更しましたので、dependenciesブロックの対象の行を編集します。
+
+```java
+// LocoSDK Ver2.0.0
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.12.2'){ //編集対象行
+        exclude module: 'support-v4'
+    }
+```
+
+```java
+// LocoSDK Ver2.0.1
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.13.1'){
+        exclude module: 'support-v4'
+    }
 ```
