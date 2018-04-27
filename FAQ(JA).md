@@ -65,7 +65,7 @@
 1. LocoSDKを組み込みましたがビーコンを検知しません  
     > 以下の点をご確認ください  
     > 1. 弊社から提供した「APIキー文字列」を正しくセットしていますか？  
-    > ※詳細は[Installation](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.0.0-Installation(JP)#アプリにlocoを追加する)をご確認ください
+    > ※詳細は[Installation](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.0.1-Installation(JA)#アプリにlocoを追加する)をご確認ください
 
 1. Eventログに設定した値がJointAPIを介して正常に取得できません  
     > 以下の点をご確認ください  
