@@ -13,7 +13,23 @@ LocoSDK forAndroid(以下SDK)の使用方法を説明します。
 SDKはAAR形式となっています。  
 ご使用するプロジェクトにインポートするには以下の手順でインポートして下さい。
 
-### AARのインポート
+### GradleでのAARのインポート
+
+1. ご使用するプロジェクトをAndroidStudioで開いて下さい
+2. ご使用するプロジェクトのアプリケーションのbuild.gradleを開き以下を追記して下さい
+```
+repositories {
+    maven {
+        url 'https://github.com/beacrewjp/loco-sdk-android-distribution/raw/master/maven/maven-repo'
+    }
+}
+```
+3. build.gradleのdependenciesに以下を追記して下さい
+```
+compile 'jp.beacrew:loco:2.1.0@aar'
+```
+4. 
+### 手動でのAARのインポート
 
 1. ご使用するプロジェクトをAndroidStudioで開いて下さい
 2. AndroidStudioのFile->New->New Moduleを選択して下さい
