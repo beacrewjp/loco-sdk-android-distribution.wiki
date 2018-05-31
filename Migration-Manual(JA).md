@@ -38,7 +38,7 @@ dependencies {
 // LocoSDK Ver2
 dependencies {
     compile project(':loco')
-    compile ('org.altbeacon:android-beacon-library:2.12.2'){
+    compile ('org.altbeacon:android-beacon-library:2.13.1'){
         exclude module: 'support-v4'
     }
     compile ('com.squareup.okhttp3:okhttp:3.9.0'){
