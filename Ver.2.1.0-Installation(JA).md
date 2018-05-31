@@ -6,12 +6,26 @@
 
 <br>
 
+## 目次
+- [GradleでのAARのインポート](#gradleでのaarのインポート)
+- [手動でのAARのインポート](#手動でのaarのインポート)
+- [手動でのAARのインポート2](#手動でのaarのインポートで上手く動かない場合は以下の方法でaarを使用してください)
+- [アプリにLocoを追加する](#アプリにlocoを追加する)
+- [LocoSDKの終了](#locosdkの終了)
+- [位置情報サービスの許可](#位置情報サービスの許可)
+- [位置情報サービスの有効化](#位置情報サービスの有効化)
+- [LocoSDK使用時のProguard設定](#locosdk使用時のproguard設定)
+- [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
+- [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
+- [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
 ## LocoSDK forAndroid使用方法
 
 LocoSDK forAndroid(以下SDK)の使用方法を説明します。
 
 SDKはAAR形式となっています。  
 ご使用するプロジェクトにインポートするには以下の手順でインポートして下さい。
+
+
 
 ### GradleでのAARのインポート
 
@@ -105,7 +119,7 @@ dependencies {
 上記にてLocoSDKを使用する事が可能となります。  
 ※com.android.support:support-v4のバージョンについてはアプリケーション側の設定に合わせてください
 
-### 「AARのインポート」で上手く動かない場合は以下の方法でAARを使用してください
+### 「手動でのAARのインポート」で上手く動かない場合は以下の方法でAARを使用してください
 
 1. ご利用になるプロジェクトのsrcと同階層にLibsディレクトリを作成します  
 ![2018-01-15 15 34 02](https://user-images.githubusercontent.com/3189751/34929844-93c4e46c-fa09-11e7-9e6e-32a203ac61e7.png)
@@ -412,4 +426,4 @@ cancelButton.setOnClickListener(new View.OnClickListener() {
 
 記録されたEventLogはSDK内で蓄積し定期的にサーバに送信されるので、別途送信処理を実装する必要はありません。またサーバに蓄積されたEventLogはAPIから取得可能です。
 	
-その他SDKで利用可能なメソッドは[API Reference(JA)](https://beacrewjp.github.io/loco-sdk-android-distribution/v2_0_1/javadoc/)を参照して下さい。
+その他SDKで利用可能なメソッドは[API Reference(JA)](https://beacrewjp.github.io/loco-sdk-android-distribution/v2_1_0/javadoc/)を参照して下さい。
