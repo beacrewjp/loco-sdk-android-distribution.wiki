@@ -2,7 +2,7 @@
 
 - [LocoSDK Ver1.xからLocoSDK Ver2.1.0への移行方法](#locosdk-ver1xからlocosdk-ver210への移行方法)
 - [LocoSDK Ver2.0.0からLocoSDK Ver2.1.0への移行方法](#locosdk-ver200からlocosdk-ver210への移行方法)
-- [Loco2.1.0からのLocoSDKインストール方法](#loco210からのlocosdkインストール方法)
+- [Loco2.1.0からのGradleを使用したLocoSDKインストール方法](#loco210からのgradleを使用したlocosdkインストール方法)
 ## LocoSDK Ver1.xからLocoSDK Ver2.1.0への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
@@ -160,7 +160,7 @@ dependencies {
         exclude module: 'support-v4'
     }
 ```
-## Loco2.1.0からのLocoSDKインストール方法
+## Loco2.1.0からのGradleを使用したLocoSDKインストール方法
 LocoSDK2.1.0からGradleを使用したインストールが可能になりました   
 詳しい設定方法は[Ver.2.1.0 Installation(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.1.0-Installation(JA))を参照して下さい。
 
