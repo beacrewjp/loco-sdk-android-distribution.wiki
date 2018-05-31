@@ -24,11 +24,43 @@ repositories {
     }
 }
 ```
-3. build.gradleのdependenciesに以下を追記して下さい
+3. ご使用するプロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックに以下を追加して下さい  
+```java
+dependencies {
+    compile 'jp.beacrew:loco:2.1.0@aar'
+    compile ('org.altbeacon:android-beacon-library:2.13.1'){
+        exclude module: 'support-v4'
+    }
+    compile ('com.squareup.okhttp3:okhttp:3.9.0'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
+        exclude module: 'support-v4'
+    }
+    compile 'com.android.support:support-v4:24.0.0'
+}
 ```
-compile 'jp.beacrew:loco:2.1.0@aar'
+4. ご使用するプロジェクトのアプリケーションのbuild.gradleを開きapplyを以下の様に追加して下さい。
+```java
+apply plugin: 'realm-android'
 ```
-4. 
+5. build.gradleのSyncNowをクリックして同期を行って下さい
+<img width="1228" alt="2018-05-31 11 48 49" src="https://user-images.githubusercontent.com/19451124/40758543-cd599e00-64c8-11e8-925e-0daba3f69eaf.png">
+
+6. 同期が完了するとプロジェクトのExternalLibrariesにLocoがインポートされます
+<img width="413" alt="2018-05-31 11 53 57" src="https://user-images.githubusercontent.com/19451124/40758650-5efef54e-64c9-11e8-9455-4d5b6e767f7a.png">
+
+上記にてLocoSDKを使用する事が可能となります。
+
+※com.android.support:support-v4のバージョンについてはアプリケーション側の設定に合わせてください
+
+
 ### 手動でのAARのインポート
 
 1. ご使用するプロジェクトをAndroidStudioで開いて下さい
