@@ -161,6 +161,7 @@ dependencies {
     }
 ```
 ## Loco2.1.0からのLocoSDKインストール方法
-LocoSDK2.1.0からGradleを使用したインストールが可能になりました
+LocoSDK2.1.0からGradleを使用したインストールが可能になりました   
 詳しい設定方法は[Ver.2.1.0 Installation(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.1.0-Installation(JA))を参照して下さい。
+
 ※Gradleを使用したLocoSDKのインストールを行う場合はすでにご使用のプロジェクトのLibsディレクトリに格納されているloco.aarは除外して下さい
