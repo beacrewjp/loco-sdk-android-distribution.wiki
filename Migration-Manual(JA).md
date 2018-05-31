@@ -1,9 +1,9 @@
 ## 目次
 
-- [LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法](#locosdk-ver1xからlocosdk-ver201への移行方法)
-- [LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法](#locosdk-ver200からlocosdk-ver201への移行方法)
-
-## LocoSDK Ver1.xからLocoSDK Ver2.0.1への移行方法
+- [LocoSDK Ver1.xからLocoSDK Ver2.1.0への移行方法](#locosdk-ver1xからlocosdk-ver210への移行方法)
+- [LocoSDK Ver2.0.0からLocoSDK Ver2.1.0への移行方法](#locosdk-ver200からlocosdk-ver210への移行方法)
+- [Loco2.1.0からのLocoSDKインストール方法](#loco210からのlocosdkインストール方法)
+## LocoSDK Ver1.xからLocoSDK Ver2.1.0への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
 2. jdeferredの使用を廃止しましたので、dependenciesブロックの対象の行を削除します。
@@ -138,7 +138,7 @@ protected void onDestroy() {
 }
 ```
 
-## LocoSDK Ver2.0.0からLocoSDK Ver2.0.1への移行方法
+## LocoSDK Ver2.0.0からLocoSDK Ver2.1.0への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
 2. android-beacon-libraryの利用バージョンを変更しましたので、dependenciesブロックの対象の行を編集します。
@@ -153,10 +153,14 @@ dependencies {
 ```
 
 ```java
-// LocoSDK Ver2.0.1
+// LocoSDK Ver2.1.0
 dependencies {
     compile project(':loco')
     compile ('org.altbeacon:android-beacon-library:2.13.1'){
         exclude module: 'support-v4'
     }
 ```
+## Loco2.1.0からのLocoSDKインストール方法
+LocoSDK2.1.0からGradleを使用したインストールが可能になりました
+詳しい設定方法は[Ver.2.1.0 Installation(JA)](#https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.0.1-Installation(JA))を参照して下さい。
+※Gradleを使用したLocoSDKのインストールを行う場合はすでにご使用のプロジェクトのLibsディレクトリに格納されているloco.aarは除外して下さい
