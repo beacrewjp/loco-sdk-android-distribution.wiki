@@ -18,6 +18,7 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 - [位置情報サービスの許可](#位置情報サービスの許可)
 - [位置情報サービスの有効化](#位置情報サービスの有効化)
 - [LocoSDK使用時のProguard設定](#locosdk使用時のproguard設定)
+- [Activityの回転を許可している場合の設定](#activityの回転を許可している場合の設定)
 - [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
 - [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
 - [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
@@ -353,7 +354,18 @@ Locoを使用したアプリケーションを作成し、リリースビルド�
 
 こちらの設定でProguardで暗号化から除外するClassなどを指定しています。
 
+## Activityの回転を許可している場合の設定
 
+アプリの画面方向が固定されていない場合でLocoのインスタンスを生成したActivityが回転を行うと
+Activityのライフサイクルによって必ずonDestroyに遷移します。
+その様になってしまうと、生成したLocoのインスタンスが消滅してしまいますので、回転後に再生成をしなくてはなりません。
+
+その現象を回避するには、アプリのAndroidManifestに以下の設定を行ってください。
+```java
+<activity ・・・対象のActivity
+android:configChanges="orientation|screenSize"
+```
+この様にすることにより、onDestroyを発生させずに、画面回転を行うことが可能となります。
 
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
