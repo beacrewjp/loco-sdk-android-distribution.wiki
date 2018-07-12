@@ -58,7 +58,6 @@
     > 「イベント」を発生させる事が可能です。
 
 1. 対応OSを教えてください？  
-    > **android**  
     > AndroidOS 5以降にて動作します  
 
 1. アプリに既にCoreLocation/CoreBluetoothを利用していますが動作しますか？  
