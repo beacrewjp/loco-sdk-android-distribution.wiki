@@ -1,12 +1,12 @@
 ## 目次
 
-- [LocoSDK Ver1.xからLocoSDK Ver2.1.0への移行方法](#locosdk-ver1xからlocosdk-ver210への移行方法)
-- [LocoSDK Ver2.0.0からLocoSDK Ver2.1.0への移行方法](#locosdk-ver200からlocosdk-ver210への移行方法)
+- [LocoSDK Ver1.xからLocoSDK Ver2.2.0への移行方法](#locosdk-ver1xからlocosdk-ver220への移行方法)
+- [LocoSDK Ver2.0.0またはVer.2.1.0からLocoSDK Ver2.2.0への移行方法](#locosdk-ver200またはver210からlocosdk-ver220への移行方法)
 - [Loco2.1.0からのGradleを使用したLocoSDKインストール方法](#loco210からのgradleを使用したlocosdkインストール方法)
-## LocoSDK Ver1.xからLocoSDK Ver2.1.0への移行方法
+## LocoSDK Ver1.xからLocoSDK Ver2.2.0への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
-2. jdeferredの使用を廃止しましたので、dependenciesブロックの対象の行を削除します。
+2. jdeferredとbouncy castleの使用を廃止しましたので、dependenciesブロックの対象の行を削除します。
  
 ```java
 // LocoSDK Ver1
@@ -27,9 +27,9 @@ dependencies {
     compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
         exclude module: 'support-v4'
     }
-    compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ 
+    compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ //削除対象行
         exclude module: 'support-v4'
-    }
+    } //削除対象行
     compile 'com.android.support:support-v4:24.0.0'
 }
 ```
@@ -38,7 +38,7 @@ dependencies {
 // LocoSDK Ver2
 dependencies {
     compile project(':loco')
-    compile ('org.altbeacon:android-beacon-library:2.13.1'){
+    compile ('org.altbeacon:android-beacon-library:2.15’){
         exclude module: 'support-v4'
     }
     compile ('com.squareup.okhttp3:okhttp:3.9.0'){
@@ -50,36 +50,65 @@ dependencies {
     compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
         exclude module: 'support-v4'
     }
-    compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
-        exclude module: 'support-v4'
-    }
     compile 'com.android.support:support-v4:24.0.0'
 }
 ```
-
-3. bouncycastleのバージョンを変更しましたので対象の行を修正します。
-
+3. Gsonを使用する様になりましたので、dependenciesブロックに対象の行を追加します。
 ```java
 // LocoSDK Ver1
-compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ // 編集対象行
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.12.2'){
         exclude module: 'support-v4'
+    }
+    compile ('com.squareup.okhttp3:okhttp:3.9.0'){ 
+        exclude module: 'support-v4'
+    }
+    compile ('org.jdeferred:jdeferred-android-aar:1.2.6'){ //削除対象行
+        exclude module: 'support-v4' //削除対象行
+    } //削除対象行
+    compile ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){ 
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile (group: 'org.bouncycastle', name: 'bcprov-jdk16', version: '1.46'){ //削除対象行
+        exclude module: 'support-v4'
+    } //削除対象行
+    compile 'com.android.support:support-v4:24.0.0'
 }
 ```
 
 ```java
 // LocoSDK Ver2
-compile('org.bouncycastle:bcpkix-jdk15on:1.58') {
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.15’){
         exclude module: 'support-v4'
+    }
+    compile ('com.squareup.okhttp3:okhttp:3.9.0'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile ('org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'){
+        exclude module: 'support-v4'
+    }
+    compile ‘com.google.code.gson:gson:2.8.5’ //追加対象行
+    compile 'com.android.support:support-v4:24.0.0'
 }
 ```
 
+
 ### LocoSDK Ver2でのBCLManagerの生成   
 
-LocoSDK Ver1ではBCLManagerをServiceとして起動していましたが、LocoSDK Ver2では通常のインスタンスを生成する形へ変更となりました。
+LocoSDK Ver1ではBCLManagerをServiceとして起動していましたが、LocoSDK Ver2では通常のインスタンスを取得する形へ変更となりました。
 
 1. Intent呼び出しを廃止しましたので、対象の行を削除します。
-2. LocoSDK Ver2ではBCLManagerを通常のインスタンスとして生成しますので、BCLManager型の変数にNewしてインスタンスを生成してください。
-BCLManagerのコンストラクタの引数はApplicationContextになります。
+2. LocoSDK Ver2ではBCLManagerを通常のインスタンスとして生成しますので、BCLManager型の変数にBCLManagerのgetInstanceを呼び出してインスタンスを取得してください。
+getInstanceの引数はApplicationContextになります。
 3. setActivityIntentメソッドは廃止になりましたので対象の行を削除してください。
 
 ```java
@@ -108,7 +137,7 @@ public class MainActivity extends Activity implements BCLManagerEventListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         
-        mBCLManager = new BCLManager(getApplicationContext()); //追加対象行
+        mBCLManager = BCLManager.getInstance(getApplicationContext()); //追加対象行
         mBCLManager.setListener(this);
     }
 }
@@ -138,11 +167,11 @@ protected void onDestroy() {
 }
 ```
 
-## LocoSDK Ver2.0.0からLocoSDK Ver2.1.0への移行方法
+## LocoSDK Ver2.0.0またはVer.2.1.0からLocoSDK Ver2.2.0への移行方法
 
 1. 該当プロジェクトのbuild.gradleを開きます。
 2. android-beacon-libraryの利用バージョンを変更しましたので、dependenciesブロックの対象の行を編集します。
-
+Ver2.0.0→Ver2.2.0
 ```java
 // LocoSDK Ver2.0.0
 dependencies {
@@ -153,15 +182,66 @@ dependencies {
 ```
 
 ```java
-// LocoSDK Ver2.1.0
+// LocoSDK Ver2.2.0
 dependencies {
     compile project(':loco')
-    compile ('org.altbeacon:android-beacon-library:2.13.1'){
+    compile ('org.altbeacon:android-beacon-library:2.15’){
         exclude module: 'support-v4'
     }
 ```
+Ver2.1.0→Ver2.2.0
+```java
+// LocoSDK Ver2.1.0
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.13.1’){ //編集対象行
+        exclude module: 'support-v4'
+    }
+```
+
+```java
+// LocoSDK Ver2.2.0
+dependencies {
+    compile project(':loco')
+    compile ('org.altbeacon:android-beacon-library:2.15’){
+        exclude module: 'support-v4'
+    }
+```
+3. BCLManagerの生成方法が変わりましたので以下の様に編集してください
+4. 
+```java
+//LocoSDK Ver2.0.0またはVer2.1.0
+public class MainActivity extends Activity implements BCLManagerEventListener {
+    private BCLManager mBCLManager;
+    /** 中略 **/
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        mBCLManager = new BCLManager(getApplicationContext()); /編集対象行
+        mBCLManager.setListener(this);
+    }
+}
+```  
+
+```java
+//LocoSDK Ver2.2.0
+public class MainActivity extends Activity implements BCLManagerEventListener {
+    private BCLManager mBCLManager;
+    /** 中略 **/
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        
+        mBCLManager = BCLManager.getInstance(getApplicationContext()); 
+        mBCLManager.setListener(this);
+    }
+}
+```  
+
+
 ## Loco2.1.0からのGradleを使用したLocoSDKインストール方法
 LocoSDK2.1.0からGradleを使用したインストールが可能になりました   
-詳しい設定方法は[Ver.2.1.0 Installation(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.1.0-Installation(JA))を参照して下さい。
+詳しい設定方法は[Ver.2.2.0 Installation(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.2.0-Installation(JA))を参照して下さい。
 
 ※Gradleを使用したLocoSDKのインストールを行う場合はすでにご使用のプロジェクトのLibsディレクトリに格納されているloco.aarは除外して下さい
