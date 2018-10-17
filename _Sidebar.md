@@ -6,3 +6,4 @@
 ###### [FAQ(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/FAQ(JA))
 ###### [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-Manual(JA))
 ###### [Sample SourceCode(JA)](https://github.com/beacrewjp/loco-sample-android/wiki)
+###### [Using Firebase Analytics(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Using-Firebase-Analytics(JA))
