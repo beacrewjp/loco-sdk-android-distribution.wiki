@@ -147,7 +147,7 @@ apply plugin: 'realm-android'
 5. プロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックに以下を追加して下さい。
 ```java
 dependencies {
-    Implementation(name:'loco-release', ext:'aar')
+    Implementation(name:'loco', ext:'aar')
     Implementation ('org.altbeacon:android-beacon-library:2.15.2’){
         exclude module: 'support-v4'
     }
