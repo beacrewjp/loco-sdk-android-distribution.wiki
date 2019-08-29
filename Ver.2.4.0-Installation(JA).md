@@ -46,7 +46,7 @@ repositories {
 ```java
 dependencies {
     Implementation 'jp.beacrew:loco:2.4.0@aar'
-    Implementation ('org.altbeacon:android-beacon-library:2.15.2’){
+    Implementation ('org.altbeacon:android-beacon-library:2.16.2’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.9.0'){
@@ -104,7 +104,7 @@ apply plugin: 'realm-android'
 ```java
 dependencies {
     Implementation project(':loco')
-    Implementation ('org.altbeacon:android-beacon-library:2.15.2’){
+    Implementation ('org.altbeacon:android-beacon-library:2.16.2’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.9.0'){
@@ -148,7 +148,7 @@ apply plugin: 'realm-android'
 ```java
 dependencies {
     Implementation(name:'loco', ext:'aar')
-    Implementation ('org.altbeacon:android-beacon-library:2.15.2’){
+    Implementation ('org.altbeacon:android-beacon-library:2.16.2’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.9.0'){
