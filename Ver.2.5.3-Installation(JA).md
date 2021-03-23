@@ -42,8 +42,19 @@ repositories {
     }
 }
 ```
-3. ご使用するプロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックに以下を追加して下さい  
+3. ご使用するプロジェクトのアプリケーションのbuild.gradleを開きandroidブロック及びdependenciesブロックに以下を追加して下さい  
 ```java
+android {
+    ・・・
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    //kotlinの場合こちらも
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
 dependencies {
     Implementation 'jp.beacrew:loco:2.5.3@aar'
     Implementation ('org.altbeacon:android-beacon-library:2.16.4’){
@@ -100,8 +111,19 @@ Finishを押下してインポートを完了して下さい。
 ```java
 apply plugin: 'realm-android'
 ```
-6. ご使用するプロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックに以下を追加して下さい  
+6. ご使用するプロジェクトのアプリケーションのbuild.gradleを開きandroidブロック及びdependenciesブロックに以下を追加して下さい  
 ```java
+android {
+    ・・・
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    //kotlinの場合こちらも
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
 dependencies {
     Implementation project(':loco')
     Implementation ('org.altbeacon:android-beacon-library:2.16.4’){
