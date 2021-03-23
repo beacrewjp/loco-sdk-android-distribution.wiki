@@ -63,6 +63,8 @@ dependencies {
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
         exclude module: 'support-v4'
     }
+    implementation "com.squareup.okhttp3:logging-interceptor:3.14.9"
+
     Implementation ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){
         exclude module: 'support-v4'
     }
@@ -132,6 +134,8 @@ dependencies {
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
         exclude module: 'support-v4'
     }
+    implementation "com.squareup.okhttp3:logging-interceptor:3.14.9"
+
     Implementation ('org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.1'){
         exclude module: 'support-v4'
     }
