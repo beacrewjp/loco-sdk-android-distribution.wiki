@@ -266,9 +266,14 @@ mBCLManager.initWithApiKey(api_key, true);
 
 ## アプリがバックグラウンド時の省電力設定
 
-LocoSDKではご使用になるアプリケーションがバックグラウンドで動作中にバッテリーの消費を抑える仕組みがあります。   
-アプリケーションにApplicationクラスを作成し以下の様に設定して下さい。
+LocoSDKでは、バックグラウンド動作中に iBeaconのスキャン頻度を下げる（毎秒→5秒おき）ことによりBLEの駆動時間を減らす事で、電池消費をある程度抑制することが可能です。   
+※スキャン頻度を下げることで、バックグラウンドでのiBeacon検知率は低下しますことをご了承ください。   
+※この機能を利用する事により抑制できる消費割合は機種ごとに異なります。   
+
+この機能を有効にするにはアプリケーションにApplicationクラスを作成し以下の様に設定して下さい。   
 ```java
+import org.altbeacon.beacon.powersave.BackgroundPowerSaver;
+
 public class App extends Application {
     private BackgroundPowerSaver backgroundPowerSaver;
 
