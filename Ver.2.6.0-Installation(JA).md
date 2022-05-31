@@ -22,6 +22,7 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 - [位置情報サービスの有効化](#位置情報サービスの有効化)
 - [LocoSDK使用時のProguard設定](#locosdk使用時のproguard設定)
 - [Activityの回転を許可している場合の設定](#activityの回転を許可している場合の設定)
+- [アプリケーションでRealmを使用する場合の設定](#アプリケーションでRealmを使用する場合の設定)
 - [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
 - [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
 - [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
@@ -623,6 +624,25 @@ class DBMLocoModule {
 }
 
 ```
+・作成したClassをRealmConfigへ設定します  
+```java
+RealmConfiguration.Builder configBuilder = new RealmConfiguration.Builder();
+            configBuilder.schemaVersion(0);
+            configBuilder.migration(new BCLMigration());
+            configBuilder.modules(new DBMLocoModule());
+            configBuilder.name("test.realm");
+
+            RealmConfiguration config = configBuilder.build();
+```
+・この様にすることでtest.realm（DBファイル）に作成されるスキーマがRealmModuleで指定したRealmObjectのみになります  
+
+・deleteRealmIfMigrationNeededメソッドについて  
+Realmのマイグレーション時にrealmファイルを削除するかどうかを設定します。  
+LocoSDKではRealmをデータベースとして使用していますが、お客様でもRealmを使用していた場合、スキーマ定義が双方のrealmファイルに入ってしまいマイグレーション処理が上手くいかなくなる場合が有ります。  
+その様な場合にはgetInstanceでBCLManagerオブジェクトを取得する前にこのメソッドでtrueを設定して下さい。  
+LocoSDKで使用するrealmファイルが削除され、クリーンな状態にデータベースが初期化されます。  
+
+*デフォルト値はFalseとなっています。  
 
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
