@@ -60,7 +60,7 @@ android {
     }
 }
 dependencies {
-    Implementation 'jp.beacrew:loco:2.5.6@aar'
+    Implementation 'jp.beacrew:loco:2.6.0@aar'
     Implementation ('org.altbeacon:android-beacon-library:2.19’){
         exclude module: 'support-v4'
     }
