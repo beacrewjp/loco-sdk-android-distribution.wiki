@@ -648,7 +648,7 @@ LocoSDKで使用するrealmファイルが削除され、クリーンな状態�
 ## データセーフティーについて  
 Locoを使用したアプリをGooglePlayへ公開する場合にデータセーフティーの入力はどの様にすれば良いのか？という疑問があると思います。  
 以下のリンクにLocoに関連するデータセーフティーの入力項目を纏めたPDFがありますのでご参考にして下さい  
-https://beacrewjp.github.io/loco-sdk-android-distribution/v2_6_0/20220608_Locoデータセーフティ.pdf
+https://beacrewjp.github.io/loco-sdk-android-distribution/v2_6_0/20220608_LocoDataSafety.pdf
 
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
