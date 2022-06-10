@@ -23,6 +23,7 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 - [LocoSDK使用時のProguard設定](#locosdk使用時のproguard設定)
 - [Activityの回転を許可している場合の設定](#activityの回転を許可している場合の設定)
 - [アプリケーションでRealmを使用する場合の設定](#アプリケーションでRealmを使用する場合の設定)
+- [データセーフティーについて ](#データセーフティーについて )
 - [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
 - [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
 - [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
@@ -643,6 +644,11 @@ LocoSDKではRealmをデータベースとして使用していますが、お�
 LocoSDKで使用するrealmファイルが削除され、クリーンな状態にデータベースが初期化されます。  
 
 *デフォルト値はFalseとなっています。  
+
+## データセーフティーについて  
+Locoを使用したアプリをGooglePlayへ公開する場合にデータセーフティーの入力はどの様にすれば良いのか？という疑問があると思います。  
+以下のリンクにLocoに関連するデータセーフティーの入力項目を纏めたPDFがありますのでご参考にして下さい  
+https://beacrewjp.github.io/loco-sdk-android-distribution/v2_6_0/20220608_Locoデータセーフティ.pdf  
 
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
