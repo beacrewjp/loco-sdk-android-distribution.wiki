@@ -1,4 +1,4 @@
-###### Lastest Version(2.6.0)
+###### Lastest Version(2.6.1)
 ###### [Installation(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.6.1-Installation(JA))
 ###### [API Reference(JA)](https://beacrewjp.github.io/loco-sdk-android-distribution/v2_6_1/javadoc/)
 ###### [Error Reference(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.6.1-ErrorCode(JA))
