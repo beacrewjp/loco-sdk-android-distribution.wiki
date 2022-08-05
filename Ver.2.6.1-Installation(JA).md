@@ -358,8 +358,36 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
-この様にする事で対象アクティビティでのバックキー押下のイベントを取得してfinishすることでonDestroyを呼び出すことが可能となります
+この様にする事で対象アクティビティでのバックキー押下のイベントを取得してfinishすることでonDestroyを呼び出すことが可能となります   
 
+onDestroyを起こしたくない場合は以下の様にします
+```java
+@Override
+protected void onStart() {
+    super.onStart();
+    if (mbclManager == null) {
+        mbclManager = BCLManager.getInstance(this);
+        mbclManager.setListener(this);
+    }
+
+    if (mbclManager != null && mbclManager.getState() == BCLState.UNINITIALIZED) {
+        mbclManager.initWithApiKey(APIKEY, autoScan);
+    }
+```
+onStartでBCLManagerのインスタンス生成、初期化を行うようにします   
+
+```java
+@Override
+public void onBackPressed() {
+    super.onBackPressed();
+    mbclManager.terminateService();
+    mbclManager = null;
+}
+```
+onBackPressedでTerminateServiceを行い、BCLManagerのインスタンスを破棄します   
+  
+この様にする事でonDestroyを起こさずに終了を行う事が出来ます   
+※BCLManagerの破棄を行わないとエラーとなる可能性がある為、必ず破棄をして下さい   
 ## 位置情報サービスの許可
 
 AndroidではOSバージョン6.0からセンサーなどを使用する際に  
