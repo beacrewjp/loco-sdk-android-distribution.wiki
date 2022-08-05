@@ -336,7 +336,29 @@ protected void onDestroy() {
 }
 ```
 
-アクティビティが存在しない状態になる場合に、このメソッドを呼ばないとサービスだけ存在してしまい誤動作の原因となります。
+アクティビティが存在しない状態になる場合に、このメソッドを呼ばないとサービスだけ存在してしまい誤動作の原因となります。   
+
+※Android12以降でMainActivityを戻るキーで終了させてもonDestroyが呼ばれなくなりました   
+https://developer.android.com/about/versions/12/behavior-changes-all#back-press   
+
+上記の場合でonDestroyを発生させるには以下の様にします
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+
+   OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+               
+            finish();
+        }
+    };
+    getOnBackPressedDispatcher().addCallback(this, callback);
+
+}
+```
+
+この様にする事で対象アクティビティでのバックキー押下のイベントを取得してfinishすることでonDestroyを呼び出すことが可能となります
 
 ## 位置情報サービスの許可
 
