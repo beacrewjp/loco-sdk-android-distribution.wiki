@@ -368,11 +368,8 @@ protected void onStart() {
     if (mbclManager == null) {
         mbclManager = BCLManager.getInstance(this);
         mbclManager.setListener(this);
-    }
-
-    if (mbclManager != null && mbclManager.getState() == BCLState.UNINITIALIZED) {
         mbclManager.initWithApiKey(APIKEY, autoScan);
-    }
+    }  
 ```
 onStartでBCLManagerのインスタンス生成、初期化を行うようにします   
 
