@@ -25,6 +25,7 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 - [Activityの回転を許可している場合の設定](#activityの回転を許可している場合の設定)
 - [アプリケーションでRealmを使用する場合の設定](#アプリケーションでRealmを使用する場合の設定)
 - [データセーフティーについて ](#データセーフティーについて )
+- [ForegroundServiceにおけるAndroid13の変更点](#ForegroundServiceにおけるAndroid13の変更点)
 - [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
 - [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
 - [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
@@ -610,7 +611,6 @@ private void notifyPermissionCheck() {
 ```
 ![Screenshot_20221025-174302](https://user-images.githubusercontent.com/19451124/197731774-e639de44-132d-4307-ba8d-d49b76b27ae2.png)
 
-
 ## 位置情報サービスの有効化
 
 Android6.0以降の端末では位置情報サービスを有効にする事で  
@@ -741,6 +741,16 @@ LocoSDKで使用するrealmファイルが削除され、クリーンな状態�
 Locoを使用したアプリをGooglePlayへ公開する場合にデータセーフティーの入力はどの様にすれば良いのか？という疑問があると思います。  
 以下のリンクにLocoに関連するデータセーフティーの入力項目を纏めたPDFがありますのでご参考にして下さい  
 https://beacrewjp.github.io/loco-sdk-android-distribution/v2_6_0/20220608_Loco_DataSafety.pdf
+
+## ForegroundServiceにおけるAndroid13の変更点   
+Android13ではFGS(ForegroundServiceTaskManager)によりForegroundServiceをユーザーが任意に停止する事が可能となりました   
+https://developer.android.com/guide/components/foreground-services#handle-user-initiated-stop   
+この機能を使用してForegroundServiceを停止した場合、アプリケーションも終了されます。   
+
+また通知ドロワーからForegroundServiceの通知をフリックして消した場合は、サービスは継続して実行されますがおよそ20時間後に前述したFGSにより   
+ユーザーが任意に停止できる事を促す通知が表示されます。   
+
+以上の事からアプリケーション実行中には上記の停止動作を行わないようにするアナウンスなどをアプリケーションに記載する事が望ましいと思われます。   
 
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
