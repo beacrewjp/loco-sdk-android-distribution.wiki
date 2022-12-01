@@ -58,6 +58,6 @@ mBCLManager.initWithApiKey(api_key, true);
 
 4. Loコード・Loパスワードの設定   
 プラグインではEAP情報を生成する際にサーバーへの認証が必要になります   
-認証を行うにはLoコードとLoパスワードを必要とします、この２つの文字列はLocoのコンソール画面から確認する事が出来ます
+認証を行うにはLoコードとLoパスワードを必要とします、この２つの文字列はLocoのダッシュボード画面から確認する事が出来ます
 
 ![スクリーンショット_2022-12-01_17_03_39](https://user-images.githubusercontent.com/19451124/205009643-a3ebbe58-ede1-4fcb-a7cf-3a6870080a9e.png)
