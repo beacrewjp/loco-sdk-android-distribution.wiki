@@ -67,3 +67,21 @@ mBCLManager.initWithApiKey(api_key, true);
 ```java
 mBCLEapManager.addEap(this, lo_cd, lo_password);
 ```
+
+5. EAP設定を端末へ登録   
+プラグインのaddEapメソッドを使用してEAP情報を端末へ登録します   
+これにより対象のWifiスポットへ近づいた際に端末がWifiへ接続します
+
+```java
+btn_eap_add.setOnClickListener(v -> {
+    mBCLEapManager.addEap(this, lo_cd, lo_password);
+});
+``` 
+上記メソッドを実行するとBCLEapManagerEventListenerで設定されたコールバックへレスポンスが返ります
+```java
+ @Override
+ public void onSetEap(BCLEapConnectResponse response) {
+     Log.d("Loco_EAP", response.getMessage());
+     //TODO
+ }
+```
