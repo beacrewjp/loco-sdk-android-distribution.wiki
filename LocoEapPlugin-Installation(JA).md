@@ -106,7 +106,8 @@ public void onDeleteEap(BCLEapConnectResponse response) {
 Android10ではEAP設定登録直後ではなく、対象のWifiへ接近した際に下記の画像の様に通知ドロワーにサイレント通知として表示されます   
 通知のvをタップして「はい」を選択する様にして下さい   
  
-![android10_通知1](https://user-images.githubusercontent.com/19451124/206648819-53e55636-8dd4-48ab-87eb-74228e7d8f44.png)
+![android10_通知1](https://user-images.githubusercontent.com/19451124/206651867-7518d08a-5635-42c6-9094-6436c1ff369a.png)
+
 
 ### Android11以降の場合   
 EAP設定を端末へ登録するとWifiへの接続を許可するかどうかのダイアログが表示されます   
