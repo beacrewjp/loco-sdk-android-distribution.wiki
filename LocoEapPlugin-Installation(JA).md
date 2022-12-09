@@ -79,9 +79,39 @@ btn_eap_add.setOnClickListener(v -> {
 ``` 
 上記メソッドを実行するとBCLEapManagerEventListenerで設定されたコールバックへレスポンスが返ります
 ```java
- @Override
- public void onSetEap(BCLEapConnectResponse response) {
-     Log.d("Loco_EAP", response.getMessage());
-     //TODO
- }
+@Override
+public void onSetEap(BCLEapConnectResponse response) {
+    Log.d("Loco_EAP", response.getMessage());
+    //TODO
+}
 ```
+6. EAP設定を端末から削除   
+プラグインのremoveEapメソッドを使用してEAP情報を端末から削除します   
+
+```java
+btn_eap_del.setOnClickListener(v -> {
+    mbclEapManager.removeEap(this);
+});
+``` 
+上記メソッドを実行するとBCLEapManagerEventListenerで設定されたコールバックへレスポンスが返ります
+```java
+@Override
+public void onDeleteEap(BCLEapConnectResponse response) {
+    Log.d("Loco_EAP", response.getMessage());
+　　　　　　　//TODO
+}
+```
+## EAP設定追加時の許可ダイアログについて
+### Android10の場合   
+Android10ではEAP設定登録直後ではなく、対象のWifiへ接近した際に下記の画像の様に通知ドロワーにサイレント通知として表示されます   
+通知のvをタップして「はい」を選択する様にして下さい   
+ 
+![android10_通知1](https://user-images.githubusercontent.com/19451124/206648819-53e55636-8dd4-48ab-87eb-74228e7d8f44.png)
+
+### Android11以降の場合   
+EAP設定を端末へ登録するとWifiへの接続を許可するかどうかのダイアログが表示されます   
+このダイアログは１度だけ表示され許可する事によりWifiへの接続が可能となります   
+
+![Screenshot_20221206-161914resize](https://user-images.githubusercontent.com/19451124/206646726-9b51464b-ddab-4803-9779-c8022a68f56e.png)
+
+これらの設定は１度許可を選択すると次回以降は表示されません   
