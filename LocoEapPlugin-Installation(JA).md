@@ -116,8 +116,28 @@ EAP設定を端末へ登録するとWifiへの接続を許可するかどうか�
 ![Screenshot_20221206-161914resize](https://user-images.githubusercontent.com/19451124/206646726-9b51464b-ddab-4803-9779-c8022a68f56e.png)
 
 これらの設定は１度許可を選択すると次回以降は表示されません   
+許可をしない場合はWifiへの接続が出来なくなり、また復帰させるには多少複雑な手順を行わなければならない為   
+アプリ内に許可を促すアナウンスを表示して下さい   
 
 ### 通知が表示されない、または許可ダイアログで「いいえ」や「許可しない」を選択した場合   
 通知が確認できない場合、アプリによるWi-Fiの通知が許可されていない可能性があります   
 また、確認時に「いいえ」（「許可しない」）を選択された場合、２回目以降にWi-Fi接続可能なエリアに入っても、接続確認通知は表示されません   
 再度表示させるためには、Wi-Fiの管理をアプリに許可させる必要があります   
+
+#### 以下にWi-Fiの管理をアプリに許可させる手順を記します   
+※全ての端末で同様の操作とはなりません、こちらではPixel４での例になります  
+
+1.設定＞アプリを選択します   
+![Screenshot_20221206-163823-1resize](https://user-images.githubusercontent.com/19451124/208035008-fa9500e3-a42b-4085-aed3-c288c56f47f2.png)
+
+2.特別なアプリアクセスを選択します   
+![Screenshot_20221206-163835resize](https://user-images.githubusercontent.com/19451124/208035051-16cb6f4d-b52e-433b-9cd7-d8609bef7a5a.png)
+
+3.Wi-fiの管理を選択します   
+![Screenshot_20221206-163846resize](https://user-images.githubusercontent.com/19451124/208035074-389ebd46-75f6-401d-abc1-0a3639aba557.png)
+
+4.対象のアプリを選択します   
+![Screenshot_20221206-163929resize](https://user-images.githubusercontent.com/19451124/208035123-60563909-a90e-4a2b-baa8-38227b4eb213.png)
+
+5.Wi-fiの管理をアプリに許可を有効にします   
+![Screenshot_20221206-163920resize](https://user-images.githubusercontent.com/19451124/208035146-3fe570e8-6777-4b11-9b97-3d4557cb2ec7.png)
