@@ -2,20 +2,40 @@
 
 ## 対応バージョン
 
-本Pluginを利用可能なOSのバージョンはAndroidOS6.0〜13.0となっております。   
+本プラグインを利用可能なOSのバージョンはAndroidOS6.0〜13.0となっております。   
 
 ## LocoEapPluginをご利用頂くには
 
 ## 目次
 
-## LocoSDK forAndroid使用方法
+## LocoEapPlugin forAndroid使用方法
 
 LocoEapPlugin(以下プラグイン)の使用方法を説明します。
 
 プラグインはAAR形式となっています。  
 ご使用するプロジェクトにインポートするには以下の手順でインポートして下さい。
 
-### 手動でのAARのインポート
+### 手動でのAARのインポート   
+1. ご利用になるプロジェクトのsrcと同階層にLibsディレクトリを作成します  
+![2018-01-15 15 34 02](https://user-images.githubusercontent.com/3189751/34929844-93c4e46c-fa09-11e7-9e6e-32a203ac61e7.png)
+2. 作成したLibsディレクトリにaarファイルを格納してください   
+3. プロジェクトのアプリケーションのbuild.gradleを開きdependenciesブロックに以下を追加して下さい。
+```java
+dependencies {
+    ///  
+    implementation files('libs/loco_eap.aar')
+} // ←dependeciesはここまで
+
+repositories{
+    flatDir{
+        dirs 'libs'
+    }
+}
+```
+
+上記にてプラグインを使用する事が可能となります。
+
+
 
 ## アプリにプラグインを追加する
 
