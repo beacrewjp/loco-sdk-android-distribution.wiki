@@ -18,8 +18,7 @@ LocoSDK Ver2.6.3などをAndroid14に合わせる為にSCHEDULE_EXACT_ALARMの�
  
 LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドを用意しています。   
 こちらのメソッドを使用してForegroundで動作させて下さい。  
-https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.0-Installation%28JA%29/_edit#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%ABloco%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B:~:text=migrate%3Fhl%3Dja-,%E3%82%A2%E3%83%97%E3%83%AA,-%E3%81%ABLoco%E3%82%92 
-
+https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.0-Installation(JA)#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%ABloco%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B   
 ※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
 
 ## LocoSDK Ver2.6.xからLocoSDK Ver2.7.0以降への移行方法   
