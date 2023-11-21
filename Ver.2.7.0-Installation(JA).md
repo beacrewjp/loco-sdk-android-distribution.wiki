@@ -26,6 +26,7 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 - [アプリケーションでRealmを使用する場合の設定](#アプリケーションでRealmを使用する場合の設定)
 - [データセーフティーについて ](#データセーフティーについて )
 - [ForegroundServiceにおけるAndroid13の変更点](#ForegroundServiceにおけるAndroid13の変更点)
+- [Android14からの注意点](#Android14からの注意点)
 - [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
 - [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
 - [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
@@ -64,7 +65,7 @@ android {
 }
 dependencies {
     Implementation 'jp.beacrew:loco:2.7.0@aar'
-    Implementation ('org.altbeacon:android-beacon-library:2.19’){
+    Implementation ('org.altbeacon:android-beacon-library:2.19.5’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
@@ -180,7 +181,7 @@ android {
 }
 dependencies {
     Implementation project(':loco')
-    Implementation ('org.altbeacon:android-beacon-library:2.19’){
+    Implementation ('org.altbeacon:android-beacon-library:2.19.5’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
@@ -241,7 +242,7 @@ apply plugin: 'realm-android'
 ```java
 dependencies {
     Implementation(name:'loco', ext:'aar')
-    Implementation ('org.altbeacon:android-beacon-library:2.19’){
+    Implementation ('org.altbeacon:android-beacon-library:2.19.5’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
@@ -322,8 +323,9 @@ https://developer.android.com/studio/write/image-asset-studio?hl=JA
 
 * Android8以降ではBackground Serviceの実行に制限がかかる為、ビーコンのスキャンを
        Foreground Serviceを使用して行う事を推奨致します。
-* Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行に制限がかかる為、ビーコンのスキャンを
-       Foreground Serviceを使用して行う事を推奨致します。
+* Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限がかかる為、安定した動作の為にビーコンのスキャンを
+       Foreground Serviceを使用して行う事を強く推奨致します。   
+※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
 * defaultではForeground Serviceを使用する設定となっています。
 * Foreground Serviceとして起動すると初期化メソッドでのAutoScan実行時またはアプリ起動時の最初のScanStartでNotificationが発生します。この通知はForegroundServiceを使用する際のAndroidOSによる制約になります
 
@@ -790,6 +792,15 @@ https://developer.android.com/guide/components/foreground-services#handle-user-i
 
 以上の事からアプリケーション実行中には上記の停止動作を行わないようにするアナウンスなどをアプリケーションに記載する事が望ましいと思われます。   
 
+## Android14からの注意点
+※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限がかかる為、ビーコンのスキャンを
+       Foreground Serviceを使用して行う事を強く推奨致します。   
+ 
+LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドを用意しています。   
+こちらのメソッドを使用してForegroundで動作させて下さい。  
+- [アプリにLocoを追加する](#アプリにlocoを追加する)
+
+※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
 ## SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する
 
 アプリがフォアグラウンド時に動作可能なBeacon Rangingで検知されたビーコンの情報は、listenerへのcallbackを通して取得できます。
