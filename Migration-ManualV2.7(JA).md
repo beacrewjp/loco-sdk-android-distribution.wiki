@@ -1,0 +1,60 @@
+## 目次
+- [LocoSDK Ver2.7.0からの注意点](#locosdk270からの変更点)
+- [Android14からの注意点](#Android14からの注意点)
+- [LocoSDK Ver2.6.XからLocoSDK Ver2.7.0への移行方法](#locosdk-ver26Xからlocosdk-ver270への移行方法)
+
+## LocoSDK Ver2.7.0からの変更点   
+・LocoSDK2.7.0からログの送信をMQTTからHTTPSへの通信に変更しました。  
+・Wakelockの制御をAlarmManagerからWorkManagerへ変更しました。   
+※android14以降ではAlarmMangerを使用する際の権限（SCHEDULE_EXACT_ALARM)は特殊な権限となりデフォルトでは非許可となりました
+その為、WorkManagerを使用する様に変更しました。  
+ 
+LocoSDK Ver2.6.3などをAndroid14に合わせる為にSCHEDULE_EXACT_ALARMの許可を取る様に既にしている場合はLocoSDk Ver2.7.0からは不要となりますので
+お手数ですが当該のロジックを削除して下さい。   
+
+## Android14からの注意点
+※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行に制限がかかる為、ビーコンのスキャンを
+       Foreground Serviceを使用して行う事を強く推奨致します。   
+ 
+LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドを用意しています。   
+こちらのメソッドを使用してForegroundで動作させて下さい。  
+https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.0-Installation%28JA%29/_edit#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%ABloco%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B:~:text=migrate%3Fhl%3Dja-,%E3%82%A2%E3%83%97%E3%83%AA,-%E3%81%ABLoco%E3%82%92 
+
+※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
+
+## LocoSDK Ver2.6.xからLocoSDK Ver2.7.0以降への移行方法   
+ご使用するプロジェクトのアプリケーションのbuild.gradleを開きandroidブロック及びdependenciesブロックを以下の通り追加・削除して下さい  
+```java
+android {
+    ・・・
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    //kotlinの場合こちらも
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
+dependencies {
+    Implementation 'jp.beacrew:loco:2.6.3@aar' → Implementation 'jp.beacrew:loco:2.7.0@aar'へ変更
+    
+    Implementation ('org.altbeacon:android-beacon-library:2.19’){
+        exclude module: 'support-v4'
+    }
+    Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
+        exclude module: 'support-v4'
+    }
+    implementation "com.squareup.okhttp3:logging-interceptor:3.14.9"
+
+    implementation "com.github.hannesa2:paho.mqtt.android:3.3.8"　→ 削除
+　　 implementation "androidx.work:work-runtime:2.8.1" → 追加
+
+    implementation ('com.google.code.gson:gson:2.8.5') {
+        exclude module: 'support-v4'
+    }
+
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+}
+```
+
