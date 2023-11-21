@@ -13,7 +13,7 @@ LocoSDK Ver2.6.3などをAndroid14に合わせる為にSCHEDULE_EXACT_ALARMの�
 お手数ですが当該のロジックを削除して下さい。   
 
 ## Android14からの注意点
-※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行に制限がかかる為、ビーコンのスキャンを
+※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限がかかる為、ビーコンのスキャンを
        Foreground Serviceを使用して行う事を強く推奨致します。   
  
 LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドを用意しています。   
