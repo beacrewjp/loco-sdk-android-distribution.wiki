@@ -326,6 +326,7 @@ https://developer.android.com/studio/write/image-asset-studio?hl=JA
 * Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限がかかる為、安定した動作の為にビーコンのスキャンを
        Foreground Serviceを使用して行う事を強く推奨致します。   
 ※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
+- [Android14からの注意点](#Android14からの注意点)
 * defaultではForeground Serviceを使用する設定となっています。
 * Foreground Serviceとして起動すると初期化メソッドでのAutoScan実行時またはアプリ起動時の最初のScanStartでNotificationが発生します。この通知はForegroundServiceを使用する際のAndroidOSによる制約になります
 
@@ -793,8 +794,13 @@ https://developer.android.com/guide/components/foreground-services#handle-user-i
 以上の事からアプリケーション実行中には上記の停止動作を行わないようにするアナウンスなどをアプリケーションに記載する事が望ましいと思われます。   
 
 ## Android14からの注意点
-※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限がかかる為、ビーコンのスキャンを
-       Foreground Serviceを使用して行う事を強く推奨致します。   
+※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限が掛かり、以下の条件の際に端末の状態によってはシステムからスキャンの停止が行われてしまいます   
+・Foreground Serviceをアプリで実行していない、またはLocoのsetUseForegroundServiceメソッドをFalseに設定している   
+・アプリをバックグラウンドへ移行している   
+・端末が充電状態ではない   
+・端末画面が暗転し、ロック状態である   
+この条件の場合に不確定な時間でシステムによりスキャン停止などが行われてしまいます  
+その為ビーコンのスキャンをForeground Serviceを使用して行う事を強く推奨致します。    
  
 LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドを用意しています。   
 こちらのメソッドを使用してForegroundで動作させて下さい。  
