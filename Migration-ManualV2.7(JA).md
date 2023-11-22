@@ -34,7 +34,7 @@ LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメ�
 また、通知アイコンや通知メッセージを設定出来るメソッドもご用意しています。  
   
 こちらのメソッドを使用してForegroundで動作させて下さい。  
-https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.0-Installation(JA)#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%ABloco%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B   
+https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.0-Installation(JA)#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%ABloco%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B  
 
 ※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
 
