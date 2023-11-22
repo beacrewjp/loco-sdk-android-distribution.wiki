@@ -18,12 +18,24 @@ LocoSDK Ver2.6.3などをAndroid14に合わせる為にSCHEDULE_EXACT_ALARMの�
 ・アプリをバックグラウンドへ移行している   
 ・端末が充電状態ではない   
 ・端末画面が暗転し、ロック状態である   
-この条件の場合に不確定な時間でシステムによりスキャン停止などが行われてしまいます  
-その為ビーコンのスキャンをForeground Serviceを使用して行う事を強く推奨致します。   
+
+使用時の例としては以下が考えられます   
+・アプリ立ち上げ後、バックグラウンドへアプリを移行してポケットやカバンなどにしまう   
+・机の上に放置して画面が暗転している   
+この様なシチュエーションの場合に不確定な時間でシステムによりスキャン停止などが行われてしまいます   
+
+その為ご使用のアプリを以前と同じ様に動作させるには、ビーコンのスキャンをForeground Serviceを使用して行う事を強く推奨致します。
  
-LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドを用意しています。   
+ForegroundServiceを実行するには以下の制約がAndroidの規定としてあります   
+・サービス実行中の通知アイコンを表示する
+・通知一覧にサービス実行中である旨を記した文言を表示する  
+ 
+LocoではBeaconの検出を安定的に行う為にsetUseForegroundServiceメソッドをご用意しています。   
+また、通知アイコンや通知メッセージを設定出来るメソッドもご用意しています。  
+  
 こちらのメソッドを使用してForegroundで動作させて下さい。  
 https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.0-Installation(JA)#%E3%82%A2%E3%83%97%E3%83%AA%E3%81%ABloco%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B   
+
 ※アプリケーションでForeground Serviceを実行していれば、Loco側でForeground Serviceを実行する必要はありません
 
 ## LocoSDK Ver2.6.xからLocoSDK Ver2.7.0以降への移行方法   
