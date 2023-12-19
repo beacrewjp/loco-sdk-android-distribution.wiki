@@ -35,7 +35,11 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 LocoSDK forAndroid(以下SDK)の使用方法を説明します。
 
 SDKはAAR形式となっています。  
-ご使用するプロジェクトにインポートするには以下の手順でインポートして下さい。
+ご使用するプロジェクトにインポートするには以下の手順でインポートして下さい。   
+
+また、以前のバージョンをお使いの場合は下記にマイグレーションマニュアルをご用意しましたので、参照して下さい。   
+
+https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-ManualV2.7(JA)
 
 
 
