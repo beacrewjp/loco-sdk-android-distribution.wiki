@@ -69,7 +69,7 @@ android {
 }
 dependencies {
     Implementation 'jp.beacrew:loco:2.7.1@aar'
-    Implementation ('org.altbeacon:android-beacon-library:2.20.6’){
+    Implementation ('org.altbeacon:android-beacon-library:2.21.0-beta4’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
@@ -93,6 +93,10 @@ dependencies {
     }
 }
 ```
+※AndroidBeaconLibraryのバージョンがBetaになっていますが、こちらは当初2.20.6でテスト等を行っていたのですが
+LocoSDK2.7.1をリリース後に2.20.6では端末によってはScreenOFFでビーコンスキャンが止まってしまうという現象がAndroidBeaconLibrary
+のプロジェクトのIssueに上がっており、その現象に対応したものが2.21.0-beta4となる為、こちらを使用する事を推奨いたします
+
 4. プロジェクトのbuile.gradleを開きdependenciesとallprojectに以下を追記します   
 ※realm10.15.0を使用するにはgradleバージョンを7以降にする必要がある為、7.4.2を指定して下さい   
 また、repositoriesにmavenCentralの記述がない場合は追記して下さい
@@ -193,7 +197,7 @@ android {
 }
 dependencies {
     Implementation project(':loco')
-    Implementation ('org.altbeacon:android-beacon-library:2.20.6’){
+    Implementation ('org.altbeacon:android-beacon-library:2.21.0-beta4’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
@@ -223,6 +227,10 @@ dependencies {
 ※Andoroid10に対応するにはSupportLibraryをAndroidXにする必要があります   
 既存のプロジェクトをAndroidXに対応するには以下のリンクを参照して下さい   
 https://developer.android.com/jetpack/androidx/migrate?hl=ja   
+
+※AndroidBeaconLibraryのバージョンがBetaになっていますが、こちらは当初2.20.6でテスト等を行っていたのですが
+LocoSDK2.7.1をリリース後に2.20.6では端末によってはScreenOFFでビーコンスキャンが止まってしまうという現象がAndroidBeaconLibrary
+のプロジェクトのIssueに上がっており、その現象に対応したものが2.21.0-beta4となる為、こちらを使用する事を推奨いたします
 
 ### 「手動でのAARのインポート」で上手く動かない場合は以下の方法でAARを使用してください
 
@@ -262,7 +270,7 @@ apply plugin: 'realm-android'
 ```java
 dependencies {
     Implementation(name:'loco', ext:'aar')
-    Implementation ('org.altbeacon:android-beacon-library:2.20.6’){
+    Implementation ('org.altbeacon:android-beacon-library:2.21.0-beta4’){
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
@@ -298,6 +306,10 @@ repositories{
 ※Andoroid10に対応するにはSupportLibraryをAndroidXにする必要があります   
 既存のプロジェクトをAndroidXに対応するには以下のリンクを参照して下さい   
 https://developer.android.com/jetpack/androidx/migrate?hl=ja   
+
+※AndroidBeaconLibraryのバージョンがBetaになっていますが、こちらは当初2.20.6でテスト等を行っていたのですが
+LocoSDK2.7.1をリリース後に2.20.6では端末によってはScreenOFFでビーコンスキャンが止まってしまうという現象がAndroidBeaconLibrary
+のプロジェクトのIssueに上がっており、その現象に対応したものが2.21.0-beta4となる為、こちらを使用する事を推奨いたします
 
 ## アプリにLocoを追加する
 
