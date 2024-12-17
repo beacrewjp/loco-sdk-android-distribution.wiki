@@ -79,7 +79,7 @@ android {
 dependencies {
     Implementation 'jp.beacrew:loco:2.6.3@aar' → Implementation 'jp.beacrew:loco:2.7.1@aar'へ変更
     
-    Implementation ('org.altbeacon:android-beacon-library:2.20.6’){ → 2.19から2.20.6へ変更
+    Implementation ('org.altbeacon:android-beacon-library:2.21.0-beta4’){ → 2.19から2.21.0-beta4へ変更
         exclude module: 'support-v4'
     }
     Implementation ('com.squareup.okhttp3:okhttp:3.14.9'){
