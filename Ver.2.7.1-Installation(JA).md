@@ -29,7 +29,7 @@ LocoSDKをご利用頂くには、Locoの利用契約が必要となっており
 - [Android14からの注意点](#Android14からの注意点)
 - [SDKの実装例1 - Rangingで検知されたビーコンの情報を取得する](#sdkの実装例1---rangingで検知されたビーコンの情報を取得する)
 - [SDKの実装例2 - Region MonitoringでリージョンへのIn/Out情報を取得する](#sdkの実装例2---region-monitoringでリージョンへのinout情報を取得する)
-- [SDKの実装例3 – EventLogにアプリの操作ログを記録する](#sdkの実装例3--eventlogにアプリの操作ログを記録する)
+- [SDKの実装例3 – EventLogを活用して任意の情報を記録する](#sdkの実装例3--EventLogを活用して任意の情報を記録する)
 ## LocoSDK forAndroid使用方法
 
 LocoSDK forAndroid(以下SDK)の使用方法を説明します。
