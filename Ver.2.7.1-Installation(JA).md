@@ -899,13 +899,12 @@ public void onRegionOut(BCLRegion region) {
 }
 ```
 
-## SDKの実装例3 – EventLogにアプリの操作ログを記録する
+## SDKの実装例3 – EventLogを活用して任意の情報を記録する
 
-Rangingで自動的に得られるBeaconLogと、アプリ上での操作ログを紐付けることで  
-ユーザが操作した時間に加えてロケーションと絡めた分析への応用が可能です。  
-EventLogを用いると、アプリからSDKに対して好きなタイミングで任意の文字列を記録することができます。
+EventLogを用いると、アプリからSDKに対して好きなタイミングで  
+任意の文字列を記録することが出来ますので、記録されたログを使用した分析などに活用できます。
 
-1. ログを記録したい処理の中に addEventLog() メソッドを追加します
+ケース1. アプリ上での操作のログを記録することで、ビーコン・リージョンログと絡め、特定位置でのユーザー行動に活用する事が可能になります  
 ```java
 cancelButton.setOnClickListener(new View.OnClickListener() {
     @Override
@@ -917,6 +916,20 @@ cancelButton.setOnClickListener(new View.OnClickListener() {
         mBCLManager.addEventLog(”MainActivity”, ”cancel”);
     }
 });
+```
+
+ケース2. アプリで管理しているユーザーIDをLocoのイベントログとして記録することでLocoのデバイスIDと共にログとして記録される為
+アプリ側で保持しているユーザー属性とビーコン・リージョンログの情報を、アプリユーザーIDとLocoデバイスIDを使って付き合わせる事が可能になり
+特定位置で活動しているユーザー属性の傾向などの分析に活用する事が可能になります  
+```
+LocoSDKの初期化が完了しており、アプリのユーザー情報が取得できる状態である事を前提に addEventLog:value: メソッドを使用してログを記録します
+void loggingUserID（LocoSDKの初期化完了後、メイン画面のスタート時などに実行しておく） {
+   // アプリのユーザーID取得
+   String userId = （アプリのユーザーID取得処理）;
+
+   // LocoのイベントログとしてアプリのユーザーIDを記録する
+   mBCLManager.addEventLog(”APP_USER_ID”, userId);
+}
 ```
 
 記録されたEventLogはSDK内で蓄積し定期的にサーバに送信されるので、別途送信処理を実装する必要はありません。またサーバに蓄積されたEventLogはAPIから取得可能です。
