@@ -5,9 +5,8 @@
 
 ## LocoSDK Ver2.7.2からの変更点   
 
-Ver2.7.2からはAndroidStudioでAndroid16のAndroidSDKを使用する為に  
+1. Ver2.7.2からはAndroidStudioでAndroid16のAndroidSDKを使用する為に  
 AndroidStudio(Android Studio Meerkat | 2024.3.1 Patch 2)にアップグレードしています  
-
 その為、Ver2.7.2のLocoSDK(Android15対応版）ではAGPやGradleVersionの引き上げを行なっています  
    
 ・Android Gradle Pluginのバージョンを8.9.0へ   
@@ -24,7 +23,17 @@ AndroidStudio(Android Studio Meerkat | 2024.3.1 Patch 2)にアップグレード
 	対応方法
 	・AndroidStudioでプロジェクトを開き、File>Project Stracture>ProjectのGradle Versionを8.11.1へ変更
 
-    
+2. Ver2.7.2からNDK16KBに対応するため、Realmのバージョンアップを行なっています
+
+・Realmバージョンを10.19.0へ
+	
+	対応方法
+	・プロジェクトのBuild.gradleを開き以下を変更   
+	dependencies {   
+    　　    classpath 'com.android.tools.build:gradle:8.9.0'   
+           classpath 'io.realm:realm-gradle-plugin:10.19.0' 
+	}   
+
 
 ## Android14からの注意点
 ※Android14以降ではAndroid13以前に比べ、よりBackground Serviceの実行にシステムからの制限が掛かり、以下の条件満たした際に端末の状態によってはシステムからスキャンの停止が行われてしまいます   
