@@ -2,7 +2,7 @@
 ###### [Installation(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.2-Installation(JA))
 ###### [API Reference(JA)](https://beacrewjp.github.io/loco-sdk-android-distribution/v2_7_2/javadoc/)
 ###### [Error Reference(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Ver.2.7.2-ErrorCode(JA))
-###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/dist/)
+###### [JointAPI Reference(EN)](https://beacrewjp.github.io/loco-api-document/)
 ###### [FAQ(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/FAQ(JA))
 ###### [Migration Manual(JA)](https://github.com/beacrewjp/loco-sdk-android-distribution/wiki/Migration-ManualV2.7.2(JA))
 ###### [Sample SourceCode(JA)](https://github.com/beacrewjp/loco-sample-android/wiki)
