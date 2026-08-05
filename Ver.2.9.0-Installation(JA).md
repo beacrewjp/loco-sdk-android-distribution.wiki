@@ -436,7 +436,7 @@ Android8以降、ビーコンスキャンをバックグラウンドで安定し
 
 ## アプリのAndroidManifestへの追記
 
-**バージョン2.9.0より、Google Playの権限に関するポリシー変更に対応するため、LocoSDK側のAndroidManifest.xmlから位置情報のパーミッションおよびForeground Service関連のパーミッション・Service定義を削除しました。**  
+**バージョン2.9.0より、Google Playの権限に関するポリシー変更に対応するため、LocoSDK側のAndroidManifest.xmlから通知のパーミッション、位置情報のパーミッションおよびForeground Service関連のパーミッション・Service定義を削除しました。**  
 これに伴い、以下の内容はホストアプリ側のAndroidManifest.xmlに明記して頂く必要があります。設定を忘れると、ランタイムパーミッションのリクエストに失敗したり、ビーコンスキャンが動作しない場合があります。  
 なお、Foreground Serviceを利用するかどうかの判断基準については[Foreground ServiceとGoogle Playポリシー変更について](#foreground-serviceとgoogle-playポリシー変更について)を参照して下さい。
 
@@ -472,6 +472,7 @@ Android8以降、ビーコンスキャンをバックグラウンドで安定し
 ```xml
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 ```
 
 ```xml
@@ -500,6 +501,7 @@ FGSを使わない場合（デフォルト）と、使う場合（コメント�
     <!-- Foreground Serviceを使用する場合（setUseForegroundService(true)）は以下のコメントを外して下さい
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     -->
 
     <application
