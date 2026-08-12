@@ -86,6 +86,7 @@ Ver2.7.2以前からsetUseForegroundService(true)でForeground Serviceを使用�
 ```xml
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 ```
 
 ```xml
